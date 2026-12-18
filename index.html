@@ -233,7 +233,7 @@
       overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
       function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
       var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
-      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
       document.body.appendChild(overlay);
       var pBtn=document.getElementById('lp-pay-success-btn');
       if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
@@ -310,14 +310,15 @@
       overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
       function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
       var subTxt=successSubtext||'Thank you for your order.';
-      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
       document.body.appendChild(overlay);
       var cBtn=document.getElementById('lp-cart-success-btn');
       if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
     }
   });
 })();
-</script>  <link rel="stylesheet" href="/styles.css">
+</script>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div id="loadingScreen" data-section="section-1">
@@ -347,6 +348,14 @@
   <main data-section="section-2">
     <div class="grid-wrap">
       <div id="top-grid" class="top-grid">
+        <a class="top-card" href="https://blog.macknified.com/ai-blog-that-writes-itself/">
+          <img src="https://app.macknified.com/objects/generated-images/448/1797562054165-fb4188278e87d940.jpg" alt="Behind the Build: How We Created an AI Blog That Writes and Posts Itself" class="card-img" loading="lazy" onerror="this.style.display='none'">
+          <div class="card-body">
+            <div class="card-date">Dec 17, 2026 · 4 min read</div>
+            <div class="card-title">Behind the Build: How We Created an AI Blog That Writes and Posts Itself</div>
+            <div class="card-read">Read →</div>
+          </div>
+        </a>
         <a class="top-card" href="https://blog.macknified.com/ai-email-sms-campaigns-smarter-messaging/">
           <img src="https://app.macknified.com/objects/generated-images/448/1782381242773-5ed14bceb8b8d41b.png" alt="AI-Powered Email and SMS Campaigns" class="card-img" loading="lazy" onerror="this.style.display='none'">
           <div class="card-body">
@@ -371,20 +380,20 @@
             <div class="card-read">Read →</div>
           </div>
         </a>
-        <a class="top-card" href="https://blog.macknified.com/replaced-employees-with-ai/">
-          <img src="https://app.macknified.com/objects/generated-images/448/1785565077386-72c5649d8775bb7b.png" alt="How I Replaced 3 Employees With AI and Hit $10K/Month" class="card-img" loading="lazy" onerror="this.style.display='none'">
-          <div class="card-body">
-            <div class="card-date">Aug 1, 2026 · 2 min read</div>
-            <div class="card-title">How I Replaced 3 Employees With AI and Hit $10K/Month</div>
-            <div class="card-read">Read →</div>
-          </div>
-        </a>
       </div>
     </div>
     <div id="rest-section">
       <div class="section-sep"><div class="section-sep-label">All Posts</div></div>
       <div class="rest-wrap">
         <div id="rest-list">
+          <a class="rest-row" href="https://blog.macknified.com/replaced-employees-with-ai/">
+            <img src="https://app.macknified.com/objects/generated-images/448/1785565077386-72c5649d8775bb7b.png" class="rest-thumb" alt="How I Replaced 3 Employees With AI and Hit $10K/Month" onerror="this.style.display='none'">
+            <div style="min-width:0;">
+              <div class="rest-title">How I Replaced 3 Employees With AI and Hit $10K/Month</div>
+              <div class="rest-excerpt">The exact AI workflows that took over three roles in one small business.</div>
+            </div>
+            <div class="rest-date">Aug 1, 2026 · 2 min read</div>
+          </a>
           <a class="rest-row" href="https://blog.macknified.com/death-manual-follow-up-ai-workflows/">
             <img src="https://app.macknified.com/objects/generated-images/448/1782381224872-c181e3d7080c1df2.png" class="rest-thumb" alt="The Death of Manual Follow-Up" onerror="this.style.display='none'">
             <div style="min-width:0;">
